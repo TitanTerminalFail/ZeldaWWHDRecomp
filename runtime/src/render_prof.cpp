@@ -167,7 +167,8 @@ void op_end(Op op, uint64_t started) {
     if (op == kOpDraw) g_sub_sampled = false;
     if (!started) return;
     W.opTimed[op]++;
-    W.opNs[op] += now_ns() - started;
+    const uint64_t elapsed = now_ns() - started, cost = timer_cost_ns();
+    W.opNs[op] += elapsed > cost ? elapsed - cost : 0;
     if (op == kOpDraw) g_draw_sampled = false;
 }
 
